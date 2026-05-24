@@ -3,94 +3,119 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>分數探險隊：消失的補給站</title>
+    <title>彩虹班級小幫手</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main class="app-shell">
-      <section class="story-panel" aria-labelledby="game-title">
-        <div class="story-copy">
-          <p class="eyebrow">國小六年級｜分數的除法</p>
-          <h1 id="game-title">分數探險隊：消失的補給站</h1>
-          <p>
-            補給站的水、繩索和能量晶片被打散了。你要用「一個量裡面有幾個分數單位」的想法，
-            幫探險隊穿越峽谷，修復最後的傳送門。
-          </p>
-          <div class="hero-actions">
-            <button id="startBtn" class="primary-action">開始任務</button>
-            <button id="resetBtn" class="ghost-action">重新開始</button>
-          </div>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Classroom Helper</p>
+          <h1>彩虹班級小幫手</h1>
         </div>
-        <div class="map-card" aria-label="探險地圖">
-          <div class="map-sky"></div>
-          <div class="station station-1 active">1</div>
-          <div class="station station-2">2</div>
-          <div class="station station-3">3</div>
-          <div class="station station-4">4</div>
-          <div class="path-line"></div>
-          <div class="camp">補給站</div>
-          <div class="gate">傳送門</div>
-        </div>
-      </section>
+        <div class="cloud-status" id="cloudStatus">正在檢查雲端連線...</div>
+      </header>
 
-      <section class="mission-area" aria-live="polite">
-        <aside class="progress-panel">
-          <h2>任務紀錄</h2>
-          <ol id="missionList" class="mission-list"></ol>
-          <div class="concept-box">
-            <h3>今日核心</h3>
-            <p>分數除法常是在問：「這個量裡面，有幾個那樣大小的單位？」</p>
-          </div>
-        </aside>
-
-        <section class="play-card">
-          <div class="mission-header">
+      <section class="tool-grid" aria-label="班級經營工具">
+        <section class="panel timer-panel" aria-labelledby="timerTitle">
+          <div class="panel-heading">
             <div>
-              <p id="missionTag" class="mission-tag">任務 1</p>
-              <h2 id="missionTitle">水桶救援</h2>
+              <p class="eyebrow">倒數計時</p>
+              <h2 id="timerTitle">活動時間</h2>
             </div>
-            <div id="scoreBadge" class="score-badge">能量 0 / 4</div>
+            <span class="bubble">⏱</span>
           </div>
+          <div class="timer-display" id="timerDisplay">05:00</div>
+          <div class="timer-presets" aria-label="快速時間">
+            <button type="button" data-minutes="1">1 分</button>
+            <button type="button" data-minutes="3">3 分</button>
+            <button type="button" data-minutes="5">5 分</button>
+            <button type="button" data-minutes="10">10 分</button>
+          </div>
+          <div class="timer-custom">
+            <label for="minutesInput">分鐘</label>
+            <input id="minutesInput" type="number" min="1" max="99" value="5">
+            <label for="secondsInput">秒</label>
+            <input id="secondsInput" type="number" min="0" max="59" value="0">
+          </div>
+          <div class="button-row">
+            <button id="startTimerBtn" class="primary-action" type="button">開始</button>
+            <button id="pauseTimerBtn" class="ghost-action" type="button">暫停</button>
+            <button id="resetTimerBtn" class="ghost-action" type="button">重設</button>
+          </div>
+          <p id="timerMessage" class="helper-text">適合討論、整理書包、安靜閱讀和小組任務。</p>
+        </section>
 
-          <p id="missionStory" class="mission-story"></p>
-
-          <div class="model-zone">
+        <section class="panel notebook-panel" aria-labelledby="notebookTitle">
+          <div class="panel-heading">
             <div>
-              <p class="model-label">被除數：目前擁有的量</p>
-              <div id="dividendBar" class="fraction-bar"></div>
+              <p class="eyebrow">聯絡簿</p>
+              <h2 id="notebookTitle">今天要帶回家的話</h2>
             </div>
+            <span class="bubble">✎</span>
+          </div>
+          <div class="format-controls">
+            <label>
+              文字顏色
+              <input id="textColorInput" type="color" value="#28456f">
+            </label>
+            <label>
+              文字大小
+              <input id="fontSizeInput" type="range" min="22" max="56" value="34">
+            </label>
+            <output id="fontSizeOutput">34px</output>
+          </div>
+          <textarea id="notebookInput" rows="7">1. 明天帶水壺、鉛筆盒。
+2. 國語課本讀第 12 課。
+3. 記得把聯絡簿給家長簽名。</textarea>
+          <div class="notebook-preview" id="notebookPreview" aria-label="聯絡簿預覽"></div>
+        </section>
+
+        <section class="panel wheel-panel" aria-labelledby="wheelTitle">
+          <div class="panel-heading">
             <div>
-              <p class="model-label">除數：每一組需要的量</p>
-              <div id="divisorBar" class="fraction-bar divisor"></div>
+              <p class="eyebrow">抽號碼</p>
+              <h2 id="wheelTitle">幸運轉盤</h2>
+            </div>
+            <span class="bubble">★</span>
+          </div>
+          <div class="wheel-layout">
+            <div class="wheel-wrap">
+              <div class="wheel-pointer"></div>
+              <canvas id="numberWheel" width="340" height="340" aria-label="抽號碼轉盤"></canvas>
+            </div>
+            <div class="wheel-controls">
+              <label for="studentCountInput">班級人數</label>
+              <input id="studentCountInput" type="number" min="1" max="60" value="30">
+              <label for="excludeInput">略過號碼</label>
+              <input id="excludeInput" type="text" placeholder="例如 3, 8, 12">
+              <button id="spinBtn" class="primary-action" type="button">開始抽號碼</button>
+              <div id="wheelResult" class="result-box">等待抽出幸運號碼</div>
             </div>
           </div>
+        </section>
 
-          <div class="prediction-row">
-            <p>先預測：做完除法後，答案會怎樣？</p>
-            <div class="choice-group" id="predictionChoices"></div>
-          </div>
-
-          <div class="answer-panel">
-            <label for="answerInput">你的答案</label>
-            <div class="answer-row">
-              <input id="answerInput" inputmode="decimal" autocomplete="off" placeholder="例如 6 或 3/2">
-              <button id="checkBtn" class="primary-action">送出</button>
+        <section class="panel word-panel" aria-labelledby="wordTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">文字雲</p>
+              <h2 id="wordTitle">學生即時回應</h2>
             </div>
-            <p id="answerHint" class="answer-hint"></p>
+            <span class="bubble">☁</span>
           </div>
-
-          <div id="feedback" class="feedback neutral">
-            讀完情境，先看圖，再想「可以裝成幾組」。
-          </div>
-
-          <div class="mission-actions">
-            <button id="showModelBtn" class="ghost-action">看分組模型</button>
-            <button id="nextBtn" class="primary-action" disabled>下一個任務</button>
-          </div>
+          <form id="wordForm" class="word-form">
+            <label for="studentNameInput">名字或座號</label>
+            <input id="studentNameInput" maxlength="20" placeholder="例如 12 號">
+            <label for="wordInput">回應</label>
+            <input id="wordInput" maxlength="24" required placeholder="今天的心情、關鍵字或答案">
+            <button class="primary-action" type="submit">送出到文字雲</button>
+          </form>
+          <div id="wordCloud" class="word-cloud" aria-live="polite"></div>
+          <p id="wordStats" class="helper-text">學生送出後會即時出現在這裡。</p>
         </section>
       </section>
     </main>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>
