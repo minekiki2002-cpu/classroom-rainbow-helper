@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>分數探險隊：消失的補給站</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="story-panel" aria-labelledby="game-title">
+        <div class="story-copy">
+          <p class="eyebrow">國小六年級｜分數的除法</p>
+          <h1 id="game-title">分數探險隊：消失的補給站</h1>
+          <p>
+            補給站的水、繩索和能量晶片被打散了。你要用「一個量裡面有幾個分數單位」的想法，
+            幫探險隊穿越峽谷，修復最後的傳送門。
+          </p>
+          <div class="hero-actions">
+            <button id="startBtn" class="primary-action">開始任務</button>
+            <button id="resetBtn" class="ghost-action">重新開始</button>
+          </div>
+        </div>
+        <div class="map-card" aria-label="探險地圖">
+          <div class="map-sky"></div>
+          <div class="station station-1 active">1</div>
+          <div class="station station-2">2</div>
+          <div class="station station-3">3</div>
+          <div class="station station-4">4</div>
+          <div class="path-line"></div>
+          <div class="camp">補給站</div>
+          <div class="gate">傳送門</div>
+        </div>
+      </section>
+
+      <section class="mission-area" aria-live="polite">
+        <aside class="progress-panel">
+          <h2>任務紀錄</h2>
+          <ol id="missionList" class="mission-list"></ol>
+          <div class="concept-box">
+            <h3>今日核心</h3>
+            <p>分數除法常是在問：「這個量裡面，有幾個那樣大小的單位？」</p>
+          </div>
+        </aside>
+
+        <section class="play-card">
+          <div class="mission-header">
+            <div>
+              <p id="missionTag" class="mission-tag">任務 1</p>
+              <h2 id="missionTitle">水桶救援</h2>
+            </div>
+            <div id="scoreBadge" class="score-badge">能量 0 / 4</div>
+          </div>
+
+          <p id="missionStory" class="mission-story"></p>
+
+          <div class="model-zone">
+            <div>
+              <p class="model-label">被除數：目前擁有的量</p>
+              <div id="dividendBar" class="fraction-bar"></div>
+            </div>
+            <div>
+              <p class="model-label">除數：每一組需要的量</p>
+              <div id="divisorBar" class="fraction-bar divisor"></div>
+            </div>
+          </div>
+
+          <div class="prediction-row">
+            <p>先預測：做完除法後，答案會怎樣？</p>
+            <div class="choice-group" id="predictionChoices"></div>
+          </div>
+
+          <div class="answer-panel">
+            <label for="answerInput">你的答案</label>
+            <div class="answer-row">
+              <input id="answerInput" inputmode="decimal" autocomplete="off" placeholder="例如 6 或 3/2">
+              <button id="checkBtn" class="primary-action">送出</button>
+            </div>
+            <p id="answerHint" class="answer-hint"></p>
+          </div>
+
+          <div id="feedback" class="feedback neutral">
+            讀完情境，先看圖，再想「可以裝成幾組」。
+          </div>
+
+          <div class="mission-actions">
+            <button id="showModelBtn" class="ghost-action">看分組模型</button>
+            <button id="nextBtn" class="primary-action" disabled>下一個任務</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
